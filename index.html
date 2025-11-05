@@ -3,23 +3,32 @@
     <head>
         <meta name = "description" content = "A-Frame Test Project">
         <script src = "https://aframe.io/releases/1.7.1/aframe.min.js"></script>
-        <script src="https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script> 
+        <script src = "https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script> 
     </head>
     <body>
         <a-scene physics = "gravity: -12; restitution: 0.5">
             <!-- ASSETS -->
             <a-assets>
-                <img id = "concrete" src = "assets/concrete.jpg">
-                <img id = "berg" src = "assets/berg.jpeg">
-                <img id = "instructions" src = "assets/instructions.png">
-                <img id = "credits" src = "assets/credits.png">
-                <a-asset-item id = "bison-o" src = "assets/BisonPlains.obj"></a-asset-item>
-                <a-asset-item id = "bison-m" src = "assets/BisonPlains.mtl"></a-asset-item>
-                <a-asset-item id = "coati-o" src = "assets/Coati.obj"></a-asset-item>
-                <a-asset-item id = "coati-m" src = "assets/Coati.mtl"></a-asset-item>
+                <img id = "concrete" src = "Assets/Images/concrete.jpg">
+                <img id = "berg" src = "Assets/Images/berg.jpeg">
+                <img id = "instructions" src = "Assets/Images/instructions.png">
+                <img id = "credits" src = "Assets/Images/credits.png">
+                
+                <a-asset-item id = "bison-o" src = "Assets/Models/BisonPlains.obj"></a-asset-item>
+                <a-asset-item id = "bison-m" src = "Assets/Models/BisonPlains.mtl"></a-asset-item>
+                <a-asset-item id = "coati-o" src = "Assets/Models/Coati.obj"></a-asset-item>
+                <a-asset-item id = "coati-m" src = "Assets/Models/Coati.mtl"></a-asset-item>
+
+                <audio id = "drums" src = "Assets/Audio/Drums.wav"></audio>
+                <audio id = "bass" src = "Assets/Audio/Bass.wav"></audio>
+                <audio id = "keys" src = "Assets/Audio/Keys.wav"></audio>
+                <audio id = "secret-1" src = "Assets/Audio/Secret-1.wav"></audio>
+                <audio id = "secret-2" src = "Assets/Audio/Secret-2.wav"></audio>
             </a-assets>
 
-            <!-- CAMERA -->
+
+            <!-- SETUP -->
+            <!-- Camera -->
             <a-camera 
                 position = "0 3 0" 
                 active = "true">
@@ -31,17 +40,15 @@
             </a-camera>
             <a-camera 
                 position = "0 10 0" 
-                active = "false">
+                active = "false"> 
             </a-camera>
-
-            <!-- SKYBOX -->
+            <!-- Skybox -->
             <a-sky 
                 radius = "50" 
                 color = "#101010" 
                 repeat = "50 50">
             </a-sky>
-
-            <!-- FLOOR -->
+            <!-- Floor -->
             <a-plane 
                 scale = "100 100 1" 
                 rotation = "-90 0 0" 
@@ -49,6 +56,8 @@
                 repeat = "100 100" 
                 shadow = "receive: true">
             </a-plane>
+
+
 
             <!-- OBJECTS -->
             <!-- Instructions-->
@@ -64,12 +73,12 @@
                 rotation = "0 -30 0"
                 scale = "1 0.5 0">
             </a-image>
-
             <!-- Buttons -->
             <a-entity
                 position = "0 1.5 -5"
                 scale = "0.25 0.25 0.25">
                 <a-sphere
+                    id = "ball-player"
                     position = "-8 0 0"
                     src = "#concrete"
                     event-set__enter = "_event: mouseenter; _target: #ball-light; light.intensity: 15"
@@ -81,6 +90,7 @@
                     shadow = "cast: true">
                 </a-sphere>
                 <a-sphere
+                    id = "prism-player"
                     position = "0 0 0"
                     src = "#concrete"
                     event-set__enter = "_event: mouseenter; _target: #prism-light; light.intensity: 15"
@@ -92,6 +102,7 @@
                     shadow = "cast: true">
                 </a-sphere>
                 <a-sphere
+                    id = "pillar-player"
                     position = "8 0 0"
                     src = "#concrete"
                     event-set__enter = "_event: mouseenter; _target: #pillar-light; light.intensity: 15"
@@ -104,6 +115,7 @@
                 </a-sphere>
             </a-entity>
             <a-sphere
+                id = "bison-player"
                 position = "5 0 5"
                 src = "#concrete"
                 event-set__enter = "_event: mouseenter; _target: #coati-light; light.intensity: 15"
@@ -111,6 +123,7 @@
                 shadow = "cast: true">
             </a-sphere>
             <a-sphere
+                id = "coati-player"
                 radius = "0.25"
                 position = "-4 5 3"
                 src = "#concrete"
@@ -118,7 +131,6 @@
                 event-set__leave = "_event: mouseleave; _target: #bison-light; light.intensity: 0"
                 shadow = "cast: true">
             </a-sphere>
-
             <!-- Shapes -->
             <a-sphere
                 id = "ball"
@@ -126,16 +138,16 @@
                 position = "-10 1.5 -20"
                 src = "#concrete"
                 repeat = "3 1"
-                animation = "property: rotation; to: 0 360 0; dur: 10000; easing: linear; loop: true"
-                shadow = "cast: true">
+                shadow = "cast: true"
+                animation = "property: rotation; to: 0 360 0; dur: 10000; easing: linear; loop: true">
             </a-sphere>
             <a-box
                 id = "prism"
                 scale = "1.2 2.0 1.2"
                 position = "0 1.5 -20"
                 src = "#concrete"
-                animation = "property: rotation; to: 0 360 0; dur: 10000; easing: linear; loop: true"
-                shadow = "cast: true">
+                shadow = "cast: true"
+                animation = "property: rotation; to: 0 360 0; dur: 10000; easing: linear; loop: true">
             </a-box>
             <a-cylinder
                 id = "pillar"
@@ -143,11 +155,10 @@
                 position = "10 1.5 -20"
                 src = "#concrete"
                 repeat = "3 1"
-                animation = "property: rotation; to: 0 360 0; dur: 10000; easing: linear; loop: true"
-                shadow = "cast: true">
+                shadow = "cast: true"
+                animation = "property: rotation; to: 0 360 0; dur: 10000; easing: linear; loop: true">
             </a-cylinder>
-            
-            <!-- SECRETS -->
+            <!-- Secret Shapes -->
             <a-entity
                 id = "coati"
                 obj-model = "obj: #coati-o; mtl: #coati-m"
@@ -161,16 +172,17 @@
                 obj-model = "obj: #bison-o; mtl: #bison-m" 
                 material = "color: #000000; shader: flat"
                 scale = "0.075 0.075 0.075" 
-                position = "-15 0 30" 
-                animation = "property: rotation; to: 0 360 0; easing: linear; dur: 500; loop: true"
-                shadow = "cast: true">
+                position = "-15 0 30"
+                shadow = "cast: true" 
+                animation = "property: rotation; to: 0 360 0; easing: linear; dur: 500; loop: true">
             </a-entity>
+
+
 
             <!-- LIGHTING -->
             <a-entity 
                 light = "type: ambient; intensity: 0.02">
             </a-entity>
-
             <a-entity
                 id = "this-light"
                 light = "type: spot; intensity: 5; angle: 30; penumbra: 0.1; castShadow: true"
@@ -178,7 +190,6 @@
                 position = "0 8 -5"
                 rotation = "-90 0 0">
             </a-entity>
-
             <a-entity 
                 id = "ball-light"
                 light = "type: spot; intensity: 10; angle: 30; penumbra: 0.4; castShadow: true" 
@@ -186,7 +197,6 @@
                 position = "-10 4 -15" 
                 rotation = "-35 0 0"> 
             </a-entity>
-
             <a-entity 
                 id = "prism-light"
                 light = "type: spot; intensity: 10; angle: 30; penumbra: 0.1; castShadow: true" 
@@ -194,7 +204,6 @@
                 position = "0 4 -15" 
                 rotation = "-35 0 0"> 
             </a-entity>
-
             <a-entity 
                 id = "pillar-light"
                 light = "type: spot; intensity: 10; angle: 30; penumbra: 0.1; castShadow: true" 
@@ -202,21 +211,22 @@
                 position = "10 4 -15" 
                 rotation = "-35 0 0"> 
             </a-entity>
-            
             <a-entity
                 id = "coati-light"
                 light = "type: spot; intensity: 0; angle: 10; penumbra: 0.1; castShadow: true"
                 position = "5 5 5"
                 rotation = "-90 0 0">
             </a-entity>
-
             <a-entity
                 id = "bison-light"
                 light = "type: spot; intensity: 0; angle: 30; penumbra: 0.1; castShadow: true"
                 position = "-15 5 25"
                 rotation = "-120 0 0">
             </a-entity>
-
         </a-scene>
+        
+        <!-- Audio Script -->
+         <script src = "https://cdnjs.cloudflare.com/ajax/libs/tone/15.3.5/Tone.js"></script>
+        <script src = "audio.js"></script>
     </body>
 </html>
